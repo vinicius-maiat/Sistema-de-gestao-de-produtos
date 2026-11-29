@@ -21,8 +21,8 @@ def consultar_produtos():
             print(f"Nome: {produto[1]}")
             print(f"Preço: R$ {produto[2]:.2f}")
             print(f"Quantidade: {produto[3]}")
+            print(f"Categoria: {produto[4]}")
     else:
         print("Nenhum produto cadastrado.")
-
     #encerra conexão
     conexao.close()
