@@ -1,14 +1,8 @@
 #função para conectar com o banco
 from banco import conectar
 
-def cadastrar_produto():
-    print("\n\nCADASTRO DE PRODUTO")
-
-    #o id é criado automaticamente pelo banco, não precisa ser informado
-    nome = input("Nome do produto: ")
-    preco = float(input("Preço do produto: "))
-    quantidade = int(input("Quantidade do produto: "))
-    categoria = input("Categoria do produto: ")
+def cadastrar_produto(nome, preco, quantidade, categoria):
+    #Cadastra um produto no banco (os dados já chegam validados pela tela)
 
     conexao = conectar()
     cursor = conexao.cursor()
