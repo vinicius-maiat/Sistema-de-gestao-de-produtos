@@ -189,22 +189,47 @@ class App(tk.Tk):
 
         campos = [
             ("Nome", self.var_nome),
-            ("Categoria", self.var_categoria),
             ("Preço (R$)", self.var_preco),
             ("Quantidade", self.var_quantidade),
         ]
+
         for i, (rotulo, variavel) in enumerate(campos):
             tk.Label(interno, text=rotulo, bg=BRANCO, fg=VERDE_ESCURO,
-                     font=FONTE_NEGRITO, anchor="w").pack(fill="x", pady=(12, 3))
+                    font=FONTE_NEGRITO, anchor="w").pack(fill="x", pady=(12, 3))
+
             entrada = tk.Entry(interno, textvariable=variavel, font=FONTE, width=30,
-                               bg=CREME, fg=VERDE_ESCURO, insertbackground=VERDE_ESCURO,
-                               relief="flat", highlightthickness=1,
-                               highlightbackground=BORDA, highlightcolor=VERDE_FOLHA)
+                            bg=CREME, fg=VERDE_ESCURO, insertbackground=VERDE_ESCURO,
+                            relief="flat", highlightthickness=1,
+                            highlightbackground=BORDA, highlightcolor=VERDE_FOLHA)
+
             entrada.pack(fill="x", ipady=6)
-            # Enter salva: atualiza se há produto selecionado, senão cadastra
             entrada.bind("<Return>", lambda _e: self._salvar_com_enter())
+
             if i == 0:
                 self.entrada_nome = entrada
+
+        # Campo de categoria
+        tk.Label(interno, text="Categoria", bg=BRANCO, fg=VERDE_ESCURO,
+                font=FONTE_NEGRITO, anchor="w").pack(fill="x", pady=(12, 3))
+
+        self.categoria_combo = ttk.Combobox(
+            interno,
+            textvariable=self.var_categoria,
+            values=[
+                "Fruta",
+                "Verdura",
+                "Legume",
+                "Tempero",
+                "Bebida",
+                "Outros"
+            ],
+            state="readonly",
+            font=FONTE,
+            width=28
+        )
+
+        self.categoria_combo.pack(fill="x", ipady=6)
+        self.categoria_combo.bind("<Return>", lambda _e: self._salvar_com_enter())
 
         Botao(interno, "Cadastrar", VERDE_FOLHA, self.cadastrar).pack(fill="x", pady=(22, 5))
         Botao(interno, "Atualizar", LARANJA, self.atualizar).pack(fill="x", pady=5)
